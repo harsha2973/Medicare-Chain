@@ -1,0 +1,170 @@
+{% extends 'main_app/base_index.html' %}
+{% load static %}
+
+{% block content %}
+<div class="relative min-h-screen pb-20">
+  <!-- Background Decoration -->
+  <div class="absolute top-0 left-0 w-full h-96 bg-gradient-to-br from-slate-900 via-primary-900 to-slate-900 -z-10">
+  </div>
+  <div class="absolute top-0 right-0 w-1/2 h-96 bg-gradient-to-bl from-accent-900/20 to-transparent -z-10"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <div
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm mb-6">
+        <span class="w-2 h-2 rounded-full bg-accent-400 animate-pulse"></span>
+        <span class="text-sm font-medium text-primary-100">Admin Portal</span>
+      </div>
+      <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Control Center</h1>
+      <p class="text-xl text-slate-300 max-w-2xl mx-auto">Manage patients, verified doctors, and fund allocations
+        securely on the blockchain.</p>
+    </div>
+
+    <!-- Main Actions Grid -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- Add Patient -->
+      <div
+        class="group relative bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 overflow-hidden">
+        <div
+          class="absolute top-0 right-0 w-32 h-32 bg-primary-50 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110">
+        </div>
+        <div class="relative z-10">
+          <div
+            class="w-14 h-14 rounded-2xl bg-primary-100 text-primary-600 flex items-center justify-center mb-6 text-2xl">
+            👤
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">Add New Patient</h3>
+          <p class="text-slate-600 mb-6 min-h-[48px]">Enroll a new patient into the system and allocate initial
+            insurance funds.</p>
+          <a href="{% url 'addPatients' %}"
+            class="inline-flex items-center justify-center w-full px-6 py-3 rounded-xl bg-primary-600 text-white font-semibold hover:bg-primary-700 transition-colors shadow-lg shadow-primary-500/30">
+            Enroll Patient
+          </a>
+        </div>
+      </div>
+
+      <!-- Assign Doctor -->
+      <div
+        class="group relative bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 overflow-hidden">
+        <div
+          class="absolute top-0 right-0 w-32 h-32 bg-accent-50 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110">
+        </div>
+        <div class="relative z-10">
+          <div
+            class="w-14 h-14 rounded-2xl bg-accent-100 text-accent-600 flex items-center justify-center mb-6 text-2xl">
+            👨‍⚕️
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">Assign Doctor</h3>
+          <p class="text-slate-600 mb-6 min-h-[48px]">Authorize a new medical professional with blockchain signing
+            privileges.</p>
+          <a href="{% url 'addDoctor' %}"
+            class="inline-flex items-center justify-center w-full px-6 py-3 rounded-xl bg-cyan-600 text-white font-semibold hover:bg-cyan-700 transition-colors shadow-lg shadow-accent-500/30">
+            Authorize Doctor
+          </a>
+        </div>
+      </div>
+
+      <!-- Sign & Approve -->
+      <div
+        class="group relative bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 overflow-hidden">
+        <div
+          class="absolute top-0 right-0 w-32 h-32 bg-green-50 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110">
+        </div>
+        <div class="relative z-10">
+          <div class="w-14 h-14 rounded-2xl bg-green-100 text-green-600 flex items-center justify-center mb-6 text-2xl">
+            ✍️
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">Sign & Approve</h3>
+          <p class="text-slate-600 mb-6 min-h-[48px]">Verify patient documents and digitally sign medical reports.</p>
+          <a href="{% url 'patients' %}"
+            class="inline-flex items-center justify-center w-full px-6 py-3 rounded-xl bg-green-600 text-white font-semibold hover:bg-green-700 transition-colors shadow-lg shadow-green-500/30">
+            Pending Approvals
+          </a>
+        </div>
+      </div>
+
+      <!-- Withdraw Insurance -->
+      <div
+        class="group relative bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 overflow-hidden">
+        <div
+          class="absolute top-0 right-0 w-32 h-32 bg-orange-50 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110">
+        </div>
+        <div class="relative z-10">
+          <div
+            class="w-14 h-14 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center mb-6 text-2xl">
+            🏦
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">Withdraw Insurance</h3>
+          <p class="text-slate-600 mb-6 min-h-[48px]">Process insurance claims and withdraw allocated funds for
+            treatment.</p>
+          <a href="{% url 'patients' %}"
+            class="inline-flex items-center justify-center w-full px-6 py-3 rounded-xl bg-orange-600 text-white font-semibold hover:bg-orange-700 transition-colors shadow-lg shadow-orange-500/30">
+            Process Claims
+          </a>
+        </div>
+      </div>
+
+      <!-- Transfer Donations -->
+      <div
+        class="group relative bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 overflow-hidden">
+        <div
+          class="absolute top-0 right-0 w-32 h-32 bg-purple-50 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110">
+        </div>
+        <div class="relative z-10">
+          <div
+            class="w-14 h-14 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center mb-6 text-2xl">
+            🎁
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">Transfer Donations</h3>
+          <p class="text-slate-600 mb-6 min-h-[48px]">Allocate donated funds to eligible patients for critical care.</p>
+          <a href="{% url 'patientDonations' %}"
+            class="inline-flex items-center justify-center w-full px-6 py-3 rounded-xl bg-purple-600 text-white font-semibold hover:bg-purple-700 transition-colors shadow-lg shadow-purple-500/30">
+            Manage Donations
+          </a>
+        </div>
+      </div>
+
+      <!-- Public Donation -->
+      <div
+        class="group relative bg-slate-900 rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 overflow-hidden">
+        <div
+          class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110">
+        </div>
+        <div class="relative z-10">
+          <div class="w-14 h-14 rounded-2xl bg-white/10 text-white flex items-center justify-center mb-6 text-2xl">
+            ❤️
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">Make a Donation</h3>
+          <p class="text-slate-400 mb-6 min-h-[48px]">Contribute to the patient fund. Open to public participation.</p>
+          <a href="{% url 'donationPage' %}"
+            class="inline-flex items-center justify-center w-full px-6 py-3 rounded-xl bg-white text-slate-900 font-semibold hover:bg-slate-50 transition-colors shadow-lg">
+            Donate Now
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% block scripts %}
+<script>
+  window.addEventListener('load', () => {
+    if (typeof (web3) === 'undefined') {
+      console.log('NO WEB3');
+    } else {
+      console.log('FOUND WEB3');
+    }
+
+    if (window.ethereum) {
+      window.web3 = new Web3(window.ethereum);
+      window.ethereum.enable();
+    } else if (window.web3) {
+      window.web3 = new Web3(window.web3.currentProvider);
+    }
+  });
+</script>
+{% endblock scripts %}
+{% endblock %}

@@ -1,0 +1,269 @@
+{% extends 'main_app/base_index.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative overflow-hidden pt-16 pb-32 lg:pt-32 lg:pb-40">
+  <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+    <div
+      class="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] rounded-full bg-primary-500/20 blur-[100px] animate-pulse-slow">
+    </div>
+    <div
+      class="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] rounded-full bg-accent-500/20 blur-[120px] animate-pulse-slow"
+      style="animation-delay: 2s;"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="text-center lg:text-left">
+        <div
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/50 border border-white/20 backdrop-blur-sm shadow-sm mb-8 animate-float">
+          <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+          <span class="text-sm font-medium text-slate-600">Blockchain Powered Healthcare</span>
+        </div>
+
+        <h1 class="text-5xl lg:text-7xl font-bold tracking-tight text-slate-900 mb-6 leading-tight">
+          The Future of <br>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-accent-500">Medical
+            Insurance</span>
+        </h1>
+
+        <p class="text-xl text-slate-600 mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+          Experience transparent, secure, and instant healthcare transactions powered by Ethereum. No middlemen, just
+          you and your health.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+          <a href="{% url 'patientDatabase' %}"
+            class="px-8 py-4 rounded-full bg-primary-600 text-white font-semibold hover:bg-primary-700 transition-all shadow-lg shadow-primary-500/30 hover:shadow-primary-500/50 transform hover:-translate-y-1">
+            View Patient Data
+          </a>
+          <a href="{% url 'donationPage' %}"
+            class="px-8 py-4 rounded-full bg-white text-slate-700 font-semibold border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm hover:shadow-md">
+            Donate Now
+          </a>
+        </div>
+      </div>
+
+      <div class="relative lg:h-[600px] flex items-center justify-center">
+        <!-- Abstract 3D Representation -->
+        <div class="relative w-full max-w-lg aspect-square">
+          <div
+            class="absolute inset-0 bg-gradient-to-tr from-primary-100 to-accent-100 rounded-full opacity-50 blur-3xl animate-pulse-slow">
+          </div>
+          <div class="relative z-10 glass p-8 rounded-3xl shadow-2xl border border-white/50 animate-float">
+            <div class="flex items-center justify-between mb-8">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-primary-100 flex items-center justify-center text-primary-600">
+                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-bold text-slate-900">Claim Approved</div>
+                  <div class="text-sm text-slate-500">Just now</div>
+                </div>
+              </div>
+              <span class="text-green-500 font-bold">+ 2.5 ETH</span>
+            </div>
+
+            <div class="space-y-4">
+              <div class="h-2 bg-slate-100 rounded-full w-3/4"></div>
+              <div class="h-2 bg-slate-100 rounded-full w-1/2"></div>
+              <div class="h-2 bg-slate-100 rounded-full w-5/6"></div>
+            </div>
+
+            <div class="mt-8 grid grid-cols-2 gap-4">
+              <div class="bg-primary-50 p-4 rounded-xl">
+                <div class="text-primary-600 font-bold text-lg">100%</div>
+                <div class="text-primary-400 text-sm">Secure</div>
+              </div>
+              <div class="bg-accent-50 p-4 rounded-xl">
+                <div class="text-accent-600 font-bold text-lg">0%</div>
+                <div class="text-accent-400 text-sm">Fees</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Elements -->
+          <div class="absolute -top-10 -right-10 glass p-4 rounded-2xl shadow-xl animate-float"
+            style="animation-delay: 1s;">
+            <div class="flex items-center gap-2">
+              <div class="w-3 h-3 rounded-full bg-green-500"></div>
+              <span class="font-medium text-slate-700">Smart Contract Active</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Grid -->
+<section class="py-24 bg-white relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-3xl font-bold text-slate-900 mb-4">Why Choose MediCare Chain?</h2>
+      <p class="text-lg text-slate-600">We combine cutting-edge blockchain technology with compassionate healthcare to
+        provide a seamless experience.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Feature 1 -->
+      <div
+        class="group p-8 rounded-3xl bg-slate-50 hover:bg-white border border-slate-100 hover:border-primary-100 hover:shadow-xl hover:shadow-primary-500/10 transition-all duration-300">
+        <div
+          class="w-14 h-14 rounded-2xl bg-primary-100 text-primary-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+          <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-slate-900 mb-3">Transparent Pricing</h3>
+        <p class="text-slate-600 leading-relaxed">
+          Every transaction is recorded on the blockchain. No hidden fees, no surprise bills. Complete financial
+          clarity.
+        </p>
+      </div>
+
+      <!-- Feature 2 -->
+      <div
+        class="group p-8 rounded-3xl bg-slate-50 hover:bg-white border border-slate-100 hover:border-accent-100 hover:shadow-xl hover:shadow-accent-500/10 transition-all duration-300">
+        <div
+          class="w-14 h-14 rounded-2xl bg-accent-100 text-accent-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+          <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-slate-900 mb-3">Unbreakable Security</h3>
+        <p class="text-slate-600 leading-relaxed">
+          Your medical records are encrypted and stored on IPFS. Only you and authorized doctors can access them.
+        </p>
+      </div>
+
+      <!-- Feature 3 -->
+      <div
+        class="group p-8 rounded-3xl bg-slate-50 hover:bg-white border border-slate-100 hover:border-primary-100 hover:shadow-xl hover:shadow-primary-500/10 transition-all duration-300">
+        <div
+          class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+          <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-slate-900 mb-3">Instant Claims</h3>
+        <p class="text-slate-600 leading-relaxed">
+          Smart contracts automate the claim process. Approved funds are transferred instantly to your wallet.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-20 bg-slate-900 text-white relative overflow-hidden">
+  <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+      <div class="p-6">
+        <div
+          class="text-4xl lg:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-accent-400 mb-2">
+          22+</div>
+        <div class="text-slate-400 font-medium">Partner Clinics</div>
+      </div>
+      <div class="p-6">
+        <div
+          class="text-4xl lg:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-accent-400 mb-2">
+          180+</div>
+        <div class="text-slate-400 font-medium">Medical Staff</div>
+      </div>
+      <div class="p-6">
+        <div
+          class="text-4xl lg:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-accent-400 mb-2">
+          8.9k</div>
+        <div class="text-slate-400 font-medium">Happy Patients</div>
+      </div>
+      <div class="p-6">
+        <div
+          class="text-4xl lg:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-accent-400 mb-2">
+          250+</div>
+        <div class="text-slate-400 font-medium">Insured Lives</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Doctors Section -->
+<section class="py-24 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-end mb-12">
+      <div>
+        <h2 class="text-3xl font-bold text-slate-900 mb-2">Our Medical Experts</h2>
+        <p class="text-slate-600">Top-tier physicians verified on the blockchain.</p>
+      </div>
+      <a href="#"
+        class="hidden md:inline-flex items-center gap-2 text-primary-600 font-semibold hover:text-primary-700">
+        View All Doctors <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {% for doctor in doctors %}
+      <div
+        class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 group">
+        <div class="h-32 bg-gradient-to-br from-primary-500 to-accent-500 relative">
+          <div class="absolute -bottom-10 left-6">
+            <div class="w-20 h-20 rounded-2xl bg-white p-1 shadow-lg">
+              <div class="w-full h-full rounded-xl bg-slate-100 flex items-center justify-center text-2xl">👨‍⚕️</div>
+            </div>
+          </div>
+        </div>
+        <div class="pt-12 p-6">
+          <h3 class="text-lg font-bold text-slate-900 mb-1">{{doctor.1}}</h3>
+          <p class="text-primary-600 font-medium text-sm mb-4">{{doctor.2}}</p>
+
+          <div class="bg-slate-50 rounded-lg p-3 mb-4">
+            <p class="text-xs text-slate-500 uppercase tracking-wider font-semibold mb-1">Public Address</p>
+            <p class="text-xs font-mono text-slate-600 truncate" title="{{doctor.0}}">{{doctor.0}}</p>
+          </div>
+
+          <a href="#"
+            class="block w-full py-2 text-center rounded-lg border border-slate-200 text-slate-600 font-medium hover:bg-slate-50 hover:border-slate-300 transition-colors">
+            Book Appointment
+          </a>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-span-full text-center py-12">
+        <p class="text-slate-500">No doctors registered yet.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.addEventListener('load', () => {
+    if (typeof (web3) === 'undefined') {
+      console.log('NO WEB3');
+      // Ideally show a toast notification here
+    } else {
+      console.log('FOUND WEB3');
+    }
+
+    // Modern Web3 connection handling
+    if (window.ethereum) {
+      window.web3 = new Web3(window.ethereum);
+      window.ethereum.enable().catch(error => {
+        console.error("User denied account access");
+      });
+    } else if (window.web3) {
+      window.web3 = new Web3(window.web3.currentProvider);
+    }
+  });
+</script>
+{% endblock scripts %}

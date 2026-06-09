@@ -1,0 +1,96 @@
+{% extends 'main_app/base_index.html' %}
+{% load static %}
+
+{% block content %}
+<div class="relative min-h-screen pb-20">
+  <!-- Background Decoration -->
+  <div class="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-purple-600 to-slate-50 -z-10"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-bold text-white mb-4">Transfer Donated Funds</h1>
+      <p class="text-purple-100 text-lg max-w-2xl mx-auto">Authorize the release of donated funds to patients for their
+        medical expenses.</p>
+    </div>
+
+    <!-- Patients Grid -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {% for patient in patients %}
+      <div
+        class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100 flex flex-col hover:-translate-y-1 transition-transform duration-300">
+        <!-- Card Header -->
+        <div class="bg-slate-50 p-6 border-b border-slate-100 flex justify-between items-start">
+          <div>
+            <h3 class="text-xl font-bold text-slate-900">{{patient.3}}</h3>
+            <span
+              class="inline-block mt-1 px-2 py-1 rounded-md bg-purple-100 text-purple-700 text-xs font-bold uppercase tracking-wide">{{patient.4}}</span>
+          </div>
+          <div
+            class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 font-bold text-lg">
+            {{patient.3|slice:":1"}}
+          </div>
+        </div>
+
+        <!-- Card Body -->
+        <div class="p-6 flex-grow space-y-4">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-slate-50 p-3 rounded-xl">
+              <div class="text-xs text-slate-500 uppercase font-semibold">Insurance</div>
+              <div class="text-lg font-bold text-slate-900">{{patient.1}} ETH</div>
+            </div>
+            <div class="bg-green-50 p-3 rounded-xl">
+              <div class="text-xs text-green-600 uppercase font-semibold">Donations</div>
+              <div class="text-lg font-bold text-green-700">{{patient.2}} ETH</div>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            {% if patient.10 %}
+            <div class="flex items-center gap-2 text-sm text-green-600 bg-green-50 px-3 py-2 rounded-lg">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span class="font-medium truncate" title="{{patient.5}}">Approved by {{patient.5}}</span>
+            </div>
+            {% else %}
+            <div class="flex items-center gap-2 text-sm text-amber-600 bg-amber-50 px-3 py-2 rounded-lg">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span class="font-medium">Pending Approval</span>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Card Footer -->
+        <div class="p-6 pt-0 mt-auto grid grid-cols-2 gap-3">
+          <a href="{% url 'patientDatabase' %}"
+            class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold text-center hover:bg-slate-50 transition-colors">
+            View Data
+          </a>
+          <a href="{% url 'transferDonation' patient.8 %}"
+            class="px-4 py-2 rounded-xl bg-purple-600 text-white font-semibold text-center hover:bg-purple-700 shadow-lg shadow-purple-500/30 transition-all">
+            Transfer Funds
+          </a>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-span-full text-center py-20">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-100 mb-4">
+          <svg class="w-8 h-8 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+        </div>
+        <h3 class="text-lg font-medium text-slate-900">No patients found</h3>
+        <p class="text-slate-500">There are currently no patients eligible for fund transfer.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

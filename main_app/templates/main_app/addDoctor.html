@@ -1,0 +1,187 @@
+{% extends 'main_app/base_index.html' %}
+{% load static %}
+
+{% block content %}
+<div class="relative min-h-screen pb-20 flex items-center justify-center">
+  <!-- Background Decoration -->
+  <div class="absolute top-0 left-0 w-full h-full bg-slate-50 -z-20"></div>
+  <div class="absolute top-0 right-0 w-full h-96 bg-gradient-to-br from-primary-600/10 to-accent-600/10 -z-10 blur-3xl">
+  </div>
+
+  <div class="max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+
+    <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100 flex flex-col md:flex-row">
+
+      <!-- Sidebar / Info -->
+      <div class="md:w-1/3 bg-slate-900 p-8 text-white flex flex-col justify-between relative overflow-hidden">
+        <div
+          class="absolute top-0 right-0 w-64 h-64 bg-primary-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -mr-16 -mt-16">
+        </div>
+        <div
+          class="absolute bottom-0 left-0 w-64 h-64 bg-accent-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -ml-16 -mb-16">
+        </div>
+
+        <div class="relative z-10">
+          <a href="{% url 'owner' %}"
+            class="inline-flex items-center text-slate-400 hover:text-white transition-colors mb-8">
+            <svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Back to Dashboard
+          </a>
+
+          <h2 class="text-3xl font-bold mb-4">Add New Doctor</h2>
+          <p class="text-slate-300 leading-relaxed mb-8">
+            Authorize a new medical professional to the MediCare Chain network.
+          </p>
+
+          <div class="bg-white/10 rounded-xl p-4 backdrop-blur-sm border border-white/10">
+            <div class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-yellow-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+              <div>
+                <h3 class="font-bold text-yellow-400 text-sm uppercase tracking-wider mb-1">Admin Only</h3>
+                <p class="text-xs text-slate-300">Only the contract owner can perform this action. Unauthorized attempts
+                  will fail.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative z-10 mt-8">
+          <div class="flex items-center gap-2 text-sm text-slate-400">
+            <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+            Network Status: Online
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Section -->
+      <div class="md:w-2/3 p-8 lg:p-12">
+        <form id="addDoctorForm" class="space-y-6">
+          {% csrf_token %}
+
+          <div>
+            <label for="name" class="block text-sm font-medium text-slate-700 mb-1">Doctor's Name</label>
+            <input type="text" id="name"
+              class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all outline-none"
+              placeholder="e.g. Dr. Sarah Smith" required>
+          </div>
+
+          <div>
+            <label for="designation" class="block text-sm font-medium text-slate-700 mb-1">Designation /
+              Specialization</label>
+            <input type="text" id="designation"
+              class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all outline-none"
+              placeholder="e.g. Cardiologist" required>
+          </div>
+
+          <div>
+            <label for="docAddress" class="block text-sm font-medium text-slate-700 mb-1">Wallet Address</label>
+            <div class="relative">
+              <input type="text" id="docAddress"
+                class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all outline-none font-mono text-sm"
+                placeholder="0x..." required>
+              <div class="absolute right-3 top-3 text-slate-400">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4">
+            <button type="submit"
+              class="w-full py-4 rounded-xl bg-primary-600 text-white font-bold text-lg shadow-lg shadow-primary-500/30 hover:bg-primary-700 hover:shadow-primary-500/50 transform hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+              <span>Authorize Doctor</span>
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/web3@1.8.2/dist/web3.min.js"></script>
+<script>
+  const contractAddress = "0xe0cBab289C308F3E9D9F0CAc5Df1B08837B2156e"; // Updated Contract Address
+  let contract;
+
+  window.addEventListener("load", async () => {
+    if (window.ethereum) {
+      window.web3 = new Web3(window.ethereum);
+      try {
+        await window.ethereum.enable();
+
+        // Fetch ABI dynamically
+        const res = await fetch("{% url 'get_abi' %}");
+        const json = await res.json();
+        const abi = json.abi; // Ensure your view returns { "abi": [...] }
+
+        contract = new web3.eth.Contract(abi, contractAddress);
+        console.log("Contract initialized");
+      } catch (error) {
+        console.error("User denied access or error:", error);
+      }
+    } else {
+      alert("Please install MetaMask to use this feature.");
+    }
+  });
+
+  document.getElementById('addDoctorForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value;
+    const designation = document.getElementById('designation').value;
+    const docAddress = document.getElementById('docAddress').value;
+
+    if (!web3.utils.isAddress(docAddress)) {
+      alert("Invalid Ethereum Address");
+      return;
+    }
+
+    try {
+      const accounts = await web3.eth.getAccounts();
+      const account = accounts[0];
+
+      // Show loading state (optional, but good UX)
+      const btn = this.querySelector('button[type="submit"]');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = `<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Processing...`;
+      btn.disabled = true;
+
+      const tx = await contract.methods
+        .setDoctor(docAddress, name, designation)
+        .send({
+          from: account,
+          gas: 900000,
+          // gasPrice: web3.utils.toWei("20", "gwei"), // Let MetaMask handle gas price usually
+        });
+
+      console.log("✅ Doctor added!", tx);
+      alert("Doctor successfully added!");
+      this.reset();
+
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+
+    } catch (err) {
+      console.error("❌ Error:", err);
+      alert("Transaction failed: " + (err.message || err));
+
+      const btn = this.querySelector('button[type="submit"]');
+      btn.innerHTML = "Authorize Doctor"; // Reset text
+      btn.disabled = false;
+    }
+  });
+</script>
+{% endblock scripts %}
